@@ -9,9 +9,15 @@ Le bloc commun est délimité par des marqueurs ; seul ce bloc est réécrit, le
 contenu spécifique de chaque repo est préservé.
 
 Usage :
-    sync-claude-md.py            # écrit / met à jour le bloc commun partout
-    sync-claude-md.py --check    # vérifie la dérive (exit 1 si divergence) — pour la CI
-    sync-claude-md.py --list     # liste les cibles détectées
+    sync-claude-md.py                    # écrit / met à jour le bloc commun partout
+    sync-claude-md.py --write <préfixe>  # idem, limité aux cibles dont le chemin commence ainsi
+    sync-claude-md.py --check [préfixe]  # vérifie la dérive (exit 1 si divergence)
+    sync-claude-md.py --list [préfixe]   # liste les cibles détectées
+    sync-claude-md.py --check-one <chemin/CLAUDE.md>  # mode CI : un seul fichier
+    sync-claude-md.py --help             # cette aide
+
+Toute autre option est refusée (exit 2) sans rien écrire : le mode par défaut écrit dans tous
+les repos du conteneur, il ne doit jamais être atteint par une faute de frappe.
 """
 import sys
 from pathlib import Path
@@ -89,9 +95,16 @@ def check_one(claude_md: Path, canonical: str) -> int:
 
 
 def main() -> int:
-    mode = sys.argv[1] if len(sys.argv) > 1 else "--write"
+    args = sys.argv[1:]
+    if args[:1] in (["-h"], ["--help"]):
+        print(__doc__)
+        return 0
+    mode = args[0] if args else "--write"
+    if mode not in ("--write", "--check", "--list", "--check-one") or len(args) > 2:
+        print(f"Option refusée, rien n'est écrit : {' '.join(args)}\n{__doc__}", file=sys.stderr)
+        return 2
     # Filtre optionnel : ne traiter que les cibles dont le chemin commence par cet argument.
-    filt = sys.argv[2] if len(sys.argv) > 2 else None
+    filt = args[1] if len(args) > 1 else None
     canonical = COMMON_FILE.read_text(encoding="utf-8").strip()
 
     # Mode CI : vérifie un fichier explicite, sans dépendre de la structure conteneur.
