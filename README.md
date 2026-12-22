@@ -19,7 +19,6 @@ chaque repo doit pouvoir le récupérer pour vérifier l'absence de dérive.
 | `common.md` | Bloc commun canonique (politique de sécurité + conventions) |
 | `sync-claude-md.py` | Propage le bloc dans le `CLAUDE.md` de chaque repo + `--check` CI |
 | `ci-template/claude-md-check.yml` | Workflow CI : vérifie la non-dérive du bloc commun (à copier dans chaque repo) |
-| `ci-template/conformity-check.yml` | Workflow CI : gate de conformité des PR pour les repos `prod` (cf. ci-dessous) |
 
 ## Fonctionnement
 
@@ -46,23 +45,3 @@ dans un repo).
 
 > Ne **jamais** éditer le bloc commun directement dans un repo : il serait
 > écrasé au prochain sync, et la CI le signalerait comme dérive.
-
-## Gate de conformité par niveau de repo
-
-Acté par [ADR 012](https://github.com/nu-ances/docs/blob/main/docs/decisions/012-conformite-build-time-builder.md).
-Chaque repo déclare son niveau dans un fichier `.nuances.yml` à sa racine :
-
-```yaml
-# Métadonnées de gouvernance du repo (lu par la CI de conformité)
-niveau: prod   # prod | dev
-```
-
-- **`prod`** → le workflow `conformity-check.yml` **bloque** une PR tant qu'un
-  `PLAN.md` (copié de [`docs/patterns/PLAN.template.md`](https://github.com/nu-ances/docs/blob/main/docs/patterns/PLAN.template.md))
-  ne porte pas de déclaration de conformité résolue (`Statut : ✅ CONFORME` ou
-  `⚠️ NON CONFORME`, avec tableau de dérogation rempli dans ce dernier cas).
-- **`dev`** (ou `.nuances.yml` absent — **défaut sûr**) → gate inactif ; le
-  template de plan reste une invitation, sans blocage CI.
-
-La validation explicite humaine d'une dérogation passe par l'**approbation de la
-PR**, pas par la CI (cf. point 3 de la politique de sécurité).
