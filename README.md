@@ -17,7 +17,7 @@ chaque repo doit pouvoir le récupérer pour vérifier l'absence de dérive.
 | Fichier | Rôle |
 |---|---|
 | `common.md` | Bloc commun canonique (politique de sécurité + conventions) |
-| `sync-claude-md.py` | Propage le bloc dans le `CLAUDE.md` de chaque repo + `--check` CI |
+| `sync-claude-md.py` | Contrôle ou met à jour le bloc d'**un** fichier désigné |
 | `ci-template/claude-md-check.yml` | Workflow CI : vérifie la non-dérive du bloc commun (à copier dans chaque repo) |
 
 ## Fonctionnement
@@ -27,21 +27,25 @@ Chaque `CLAUDE.md` de repo contient un bloc délimité par des marqueurs
 spécifiques de chaque repo, situées sous le bloc, sont préservées.
 
 ```bash
-python3 claude-rules/sync-claude-md.py          # propage partout
-python3 claude-rules/sync-claude-md.py --check   # dérive ? (exit 1) — pour la CI
-python3 claude-rules/sync-claude-md.py --list     # cibles détectées
-python3 claude-rules/sync-claude-md.py --write docs   # cibler un seul repo
+python3 sync-claude-md.py --check-one <fichier>   # contrôle : code 1 si le bloc diffère
+python3 sync-claude-md.py --write <fichier>       # met à jour ce fichier, et lui seul
 ```
 
-Le script découvre les cibles : le `CLAUDE.md` du conteneur `nuances-ops` + le
-`CLAUDE.md` de chaque repo git trouvé sous le conteneur (récursif, sans descendre
-dans un repo).
+Le script ne cherche aucun repo et n'écrit jamais sans chemin exact. Un repo qui a aussi un
+`AGENTS.md` avec le bloc le met à jour de la même façon.
+
+**Version épinglée** : la CI de chaque repo récupère `claude-rules` à une étiquette (`ref: refs/tags/v1`).
+Modifier `common.md` ne rougit donc aucun autre repo.
 
 ## Modifier une règle commune
 
-1. Éditer `common.md`.
-2. `python3 claude-rules/sync-claude-md.py`.
-3. Committer le bloc régénéré dans chaque repo impacté (ou laisser la CI signaler la dérive).
+1. Dans une même PR : éditer `common.md`, passer le `ref` de `ci-template/claude-md-check.yml` à
+   l'étiquette suivante, puis `python3 sync-claude-md.py --write CLAUDE.md`.
+2. Fusionner, puis poser l'étiquette sur ce commit de `main`. Elle ne se déplace ni ne se supprime.
+3. Lister les repos : `gh search code --owner nu-ances "nu-ances/claude-rules" --filename claude-md-check.yml`.
+4. Dans chacun, une PR : nouvelle étiquette dans `claude-md-check.yml`, bloc mis à jour dans
+   `CLAUDE.md` et, s'il le porte, dans `AGENTS.md`. Un repo oublié reste vert à l'ancienne version :
+   seule cette liste le montre.
 
-> Ne **jamais** éditer le bloc commun directement dans un repo : il serait
-> écrasé au prochain sync, et la CI le signalerait comme dérive.
+> Ne **jamais** éditer le bloc commun directement dans un repo : la CI le
+> signalerait comme dérive.
