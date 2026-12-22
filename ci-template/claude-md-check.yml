@@ -1,11 +1,12 @@
 # Template CI — à copier dans .github/workflows/ de chaque repo nu-ances.
-# Vérifie que le bloc commun du CLAUDE.md n'a pas dérivé de nu-ances/claude-rules.
-# (nu-ances/claude-rules est public → checkout sans token.)
+# Vérifie que le bloc commun du CLAUDE.md est celui de nu-ances/claude-rules, à une version
+# épinglée : modifier la source ne rougit plus les autres repos, chacun passe à la version
+# suivante par sa propre PR. (nu-ances/claude-rules est public → checkout sans token.)
 name: CLAUDE.md — bloc commun
 on:
   pull_request:
   schedule:
-    - cron: "0 6 * * 1" # lundi 06:00 UTC — attrape les dérives introduites côté source
+    - cron: "0 6 * * 1" # lundi 06:00 UTC — attrape un bloc modifié sans PR
   workflow_dispatch:
 jobs:
   check:
@@ -16,6 +17,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: nu-ances/claude-rules
+          ref: refs/tags/v1 # une étiquette, jamais une branche du même nom
           path: .claude-rules-src
       - name: Vérifier le bloc commun
         run: python3 .claude-rules-src/sync-claude-md.py --check-one CLAUDE.md

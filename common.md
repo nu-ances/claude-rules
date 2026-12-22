@@ -2,8 +2,8 @@
 
 > Bloc commun à **tous** les repos `nu-ances`. Source de vérité unique :
 > `nu-ances/claude-rules` (`common.md`). Propagé dans chaque `CLAUDE.md`
-> par `sync-claude-md.py`. **Ne pas éditer ce bloc dans un repo** — éditer la
-> source puis resynchroniser.
+> par `sync-claude-md.py`, à une version épinglée. **Ne pas éditer ce bloc dans un
+> repo** : il se modifie à la source, puis se diffuse par une nouvelle version.
 
 ## ⛔ Politique de sécurité — application obligatoire
 
@@ -43,6 +43,10 @@ Référence complète : [`security/README.md`](https://github.com/nu-ances/docs/
 
 - Le français est la langue de travail du groupe.
 - Commits/PRs : ne jamais committer ni pousser sans demande explicite.
+- Citer un autre repo par son nom, `nu-ances/<repo>`, jamais par un chemin local.
+  Sur un poste, le chercher en `${NUANCES_HOME:-$HOME/nuances-ops}/<domaine>/<repo>`,
+  où le domaine est ce qui précède le premier tiret du nom ; si ce dossier n'existe
+  pas, le chercher par son nom sous cette même racine.
 - En cas de doute sur la conformité : exécuter les audits indexés dans
   [`security/README.md`](https://github.com/nu-ances/docs/blob/main/security/README.md) —
   [`verify-security-baseline.sh`](https://github.com/nu-ances/docs/blob/main/gcp/scripts/verify-security-baseline.sh)
