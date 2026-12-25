@@ -1,8 +1,8 @@
-<!-- COMMON:START — bloc généré, NE PAS ÉDITER (source : nu-ances/claude-rules) -->
+<!-- COMMON:START — bloc généré, NE PAS ÉDITER (source : nu-ances/core-agent-rules) -->
 # Règles communes — groupe Nuances
 
 > Bloc commun à **tous** les repos `nu-ances`. Source de vérité unique :
-> `nu-ances/claude-rules` (`common.md`). Propagé dans chaque `CLAUDE.md`
+> `nu-ances/core-agent-rules` (`common.md`). Propagé dans chaque `CLAUDE.md`
 > par `sync-claude-md.py`, à une version épinglée. **Ne pas éditer ce bloc dans un
 > repo** : il se modifie à la source, puis se diffuse par une nouvelle version.
 
@@ -27,6 +27,10 @@ IAM, secrets ou accès :
    une dérogation à reconfirmer au cas par cas. Ceci ne concerne **que** ce gate
    de processus et ne lève **aucun** des contrôles non négociables ci-dessous,
    qui restent absolus (y compris pour un admin).
+5. **Un agent ne suspend, ne contourne ni n'affaiblit jamais un contrôle** :
+   protection de branche, règle de repo, vérification requise. Bloqué, il
+   s'arrête et le signale. Seule exception, le point 4 : la relecture manquante
+   d'une PR que l'admin a désignée, toutes les vérifications étant vertes.
 
 ### Contrôles non négociables (autoportants)
 
@@ -35,10 +39,10 @@ IAM, secrets ou accès :
   (garanti par l'org policy `iam.disableServiceAccountKeyCreation`).
 - **Aucun rôle IAM accordé à un individu** — uniquement via groupes Workspace.
 - **Ressources confinées en UE** (`gcp.resourceLocations`).
-- **Toute ressource GCP existe dans `nuances-gcp-iac`** (Terraform) — pas de
+- **Toute ressource GCP existe dans `infra-gcp`** (Terraform) — pas de
   création manuelle non importée.
 
-Référence complète : [`security/README.md`](https://github.com/nu-ances/docs/blob/main/security/README.md).
+Référence complète : [`security/README.md`](https://github.com/nu-ances/core-doctrine/blob/main/security/README.md).
 
 ## Conventions de travail
 
@@ -48,14 +52,13 @@ Référence complète : [`security/README.md`](https://github.com/nu-ances/docs/
   Sur un poste, le chercher en `${NUANCES_HOME:-$HOME/nuances-ops}/<domaine>/<repo>`,
   où le domaine est ce qui précède le premier tiret du nom ; si ce dossier n'existe
   pas, le chercher par son nom sous cette même racine.
+- Trouver un repo, y ranger un travail ou en demander un :
+  [`core-home`](https://github.com/nu-ances/core-home/blob/main/ORIENTATION.md).
 - En cas de doute sur la conformité : exécuter les audits indexés dans
-  [`security/README.md`](https://github.com/nu-ances/docs/blob/main/security/README.md) —
-  [`verify-security-baseline.sh`](https://github.com/nu-ances/docs/blob/main/gcp/scripts/verify-security-baseline.sh)
-  pour GCP, [`verify-github-baseline.sh`](https://github.com/nu-ances/docs/blob/main/github/scripts/verify-github-baseline.sh)
-  pour GitHub.
+  [`security/README.md`](https://github.com/nu-ances/core-doctrine/blob/main/security/README.md).
 <!-- COMMON:END -->
 
-## Règles spécifiques à ce repo (`claude-rules`)
+## Règles spécifiques à ce repo (`core-agent-rules`)
 
 - **Source de vérité** des règles communes. Pour modifier une règle commune :
   suivre « Modifier une règle commune » du `README.md`.

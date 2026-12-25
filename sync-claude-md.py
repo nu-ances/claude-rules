@@ -15,7 +15,7 @@ import re
 import sys
 from pathlib import Path
 
-START = "<!-- COMMON:START — bloc généré, NE PAS ÉDITER (source : nu-ances/claude-rules) -->"
+START = "<!-- COMMON:START — bloc généré, NE PAS ÉDITER (source : nu-ances/core-agent-rules) -->"
 END = "<!-- COMMON:END -->"
 # Un bloc ne contient jamais un autre début : un marqueur cité dans la prose n'englobe rien.
 BLOC = re.compile(r"<!-- COMMON:START\b[^\n]*?-->((?:(?!<!-- COMMON:START).)*?)" + re.escape(END), re.DOTALL)
