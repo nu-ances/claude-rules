@@ -1,7 +1,7 @@
 # Template CI — à copier dans .github/workflows/ de chaque repo nu-ances.
-# Vérifie que le bloc commun du CLAUDE.md est celui de nu-ances/claude-rules, à une version
+# Vérifie que le bloc commun du CLAUDE.md est celui de nu-ances/core-agent-rules, à une version
 # épinglée : modifier la source ne rougit plus les autres repos, chacun passe à la version
-# suivante par sa propre PR. (nu-ances/claude-rules est public → checkout sans token.)
+# suivante par sa propre PR. (nu-ances/core-agent-rules est public → checkout sans token.)
 name: CLAUDE.md — bloc commun
 on:
   pull_request:
@@ -16,8 +16,8 @@ jobs:
       - name: Récupérer la source des règles communes
         uses: actions/checkout@v4
         with:
-          repository: nu-ances/claude-rules
-          ref: refs/tags/v1 # une étiquette, jamais une branche du même nom
-          path: .claude-rules-src
+          repository: nu-ances/core-agent-rules
+          ref: refs/tags/v2 # une étiquette, jamais une branche du même nom
+          path: .core-agent-rules-src
       - name: Vérifier le bloc commun
-        run: python3 .claude-rules-src/sync-claude-md.py --check-one CLAUDE.md
+        run: python3 .core-agent-rules-src/sync-claude-md.py --check-one CLAUDE.md
