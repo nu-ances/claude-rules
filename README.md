@@ -10,7 +10,7 @@ chaque repo doit pouvoir le récupérer pour vérifier l'absence de dérive.
 > bloc commun + machinerie (`sync-claude-md.py`, `ci-template/`), rien de plus ;
 > toute la doctrine de profondeur (le pourquoi, le détail, les ADR) vit dans
 > `core-doctrine` et le bloc commun la pointe par URL. Règle complète :
-> [`principles/documentation-principles.md`](https://github.com/nu-ances/core-doctrine/blob/main/principles/documentation-principles.md#frontière-claude-rules--docs).
+> [`principles/documentation-principles.md`](https://github.com/nu-ances/core-doctrine/blob/main/principles/documentation-principles.md#frontière-core-agent-rules--core-doctrine).
 
 ## Contenu
 
