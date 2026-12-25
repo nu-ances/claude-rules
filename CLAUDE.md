@@ -29,8 +29,9 @@ IAM, secrets ou accès :
    qui restent absolus (y compris pour un admin).
 5. **Un agent ne suspend, ne contourne ni n'affaiblit jamais un contrôle** :
    protection de branche, règle de repo, vérification requise. Bloqué, il
-   s'arrête et le signale. Seule exception, le point 4 : la relecture manquante
-   d'une PR que l'admin a désignée, toutes les vérifications étant vertes.
+   s'arrête et le signale, même avec l'accord du point 3 : ce geste revient à
+   un admin. Seule exception, le point 4 : la relecture manquante d'une PR que
+   l'admin a désignée, toutes les vérifications requises étant vertes.
 
 ### Contrôles non négociables (autoportants)
 

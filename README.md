@@ -40,9 +40,10 @@ Modifier `common.md` ne rougit donc aucun autre repo.
 ## Modifier une règle commune
 
 1. Dans une même PR : éditer `common.md`, passer le `ref` de `ci-template/claude-md-check.yml` à
-   l'étiquette suivante, puis `python3 sync-claude-md.py --write CLAUDE.md`.
+   l'étiquette suivante (ici aussi, dans « Version épinglée »), puis `python3 sync-claude-md.py --write CLAUDE.md`.
 2. Fusionner, puis poser l'étiquette sur ce commit de `main`. Elle ne se déplace ni ne se supprime.
 3. Lister les repos : `gh search code --owner nu-ances "nu-ances/core-agent-rules" --filename claude-md-check.yml`.
+   Chercher aussi l'ancien nom, `nu-ances/claude-rules` : un repo resté en `v1` le cite encore.
 4. Dans chacun, une PR : nouvelle étiquette dans `claude-md-check.yml`, bloc mis à jour dans
    `CLAUDE.md` et, s'il le porte, dans `AGENTS.md`. Un repo oublié reste vert à l'ancienne version :
    seule cette liste le montre.
